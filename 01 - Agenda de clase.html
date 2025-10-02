@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Académica - Lenguaje de Programación IV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.03) 10px,
+                rgba(255, 255, 255, 0.03) 20px
+            );
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            background: #f8f9fa;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+        
+        .info-card h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-card .icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .timeline {
+            padding: 40px;
+        }
+        
+        .timeline h2 {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 40px;
+            font-size: 2.2em;
+        }
+        
+        .week {
+            margin-bottom: 40px;
+            border-left: 4px solid #667eea;
+            padding-left: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .week::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px white, 0 0 0 8px #667eea;
+        }
+        
+        .week:hover {
+            border-left-color: #2a5298;
+            transform: translateX(10px);
+        }
+        
+        .week:hover::before {
+            background: #2a5298;
+            box-shadow: 0 0 0 4px white, 0 0 0 8px #2a5298;
+        }
+        
+        .week-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .week-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .week-dates {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+        
+        .session {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #28a745;
+            transition: all 0.3s ease;
+        }
+        
+        .session:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .session.lab {
+            border-left-color: #17a2b8;
+        }
+        
+        .session.evaluation {
+            border-left-color: #ffc107;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffffff 100%);
+        }
+        
+        .session.final {
+            border-left-color: #dc3545;
+            background: linear-gradient(135deg, #f8d7da 0%, #ffffff 100%);
+        }
+        
+        .session-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .session-time {
+            background: #e9ecef;
+            color: #495057;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .session-location {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .session-content {
+            margin-bottom: 15px;
+        }
+        
+        .session-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .session-content li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .session-content li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-size: 0.8em;
+        }
+        
+        .deliverable {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .deliverable:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(40, 167, 69, 0.4);
+        }
+        
+        .evaluation-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 40px;
+            margin-top: 40px;
+        }
+        
+        .eval-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .eval-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .eval-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .percentage {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.95em;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .timeline {
+                padding: 20px;
+            }
+            
+            .week {
+                padding-left: 20px;
+            }
+            
+            .session-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #fab1a0 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Lenguaje de Programación IV</h1>
+            <p class="subtitle">Trimestre Septiembre - Diciembre 2025 | Proyectos con C# y Blazor</p>
+            
+            <!-- Professor Card -->
+            <div style="margin-top: 30px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px; padding: 25px; background: rgba(255, 255, 255, 0.15); border-radius: 20px; backdrop-filter: blur(10px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);">
+                <!-- Avatar -->
+                <div style="position: relative;">
+                    <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);">
+                        <!-- Simplified Avatar SVG -->
+                        <svg width="90" height="90" viewBox="0 0 90 90" style="margin-top: 5px;">
+                            <!-- Head -->
+                            <circle cx="45" cy="35" r="20" fill="#CD8C7A"/>
+                            <!-- Hair -->
+                            <path d="M25 30 Q25 15 45 15 Q65 15 65 30 Q65 25 60 25 Q55 20 45 20 Q35 20 30 25 Q25 25 25 30" fill="#2D2D2D"/>
+                            <!-- Beard -->
+                            <path d="M30 45 Q32 50 35 52 Q40 54 45 54 Q50 54 55 52 Q58 50 60 45 Q60 42 55 42 Q50 40 45 40 Q40 40 35 42 Q30 42 30 45" fill="#2D2D2D"/>
+                            <!-- Eyes -->
+                            <ellipse cx="38" cy="32" rx="3" ry="2" fill="#2D2D2D"/>
+                            <ellipse cx="52" cy="32" rx="3" ry="2" fill="#2D2D2D"/>
+                            <!-- Shirt -->
+                            <path d="M20 65 Q25 55 35 55 L55 55 Q65 55 70 65 L70 90 L20 90 Z" fill="#1e3c72"/>
+                            <!-- Collar -->
+                            <path d="M35 55 L45 65 L55 55 L50 58 L45 60 L40 58 Z" fill="#0f2142"/>
+                        </svg>
+                    </div>
+                    <!-- Online indicator -->
+                    <div style="position: absolute; bottom: 5px; right: 5px; width: 20px; height: 20px; background: #28a745; border: 3px solid white; border-radius: 50%; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);"></div>
+                </div>
+                
+                <!-- Info -->
+                <div style="text-align: left; flex: 1; min-width: 250px;">
+                    <h2 style="margin: 0 0 5px 0; font-size: 2.2em; font-weight: 700; color: white; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);">
+                        Félix R. <span style="color: #4CAF50;">Benzán</span>
+                    </h2>
+                    <p style="margin: 0 0 15px 0; font-size: 1.3em; color: rgba(255, 255, 255, 0.9); font-weight: 500;">
+                        @sr.benzan
+                    </p>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+                        <a href="https://github.com/fbenzan" target="_blank" style="display: flex; align-items: center; gap: 8px; color: white; text-decoration: none; background: rgba(255, 255, 255, 0.2); padding: 8px 16px; border-radius: 25px; transition: all 0.3s ease; font-weight: 600;" onmouseover="this.style.background='rgba(255, 255, 255, 0.3)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.2)'; this.style.transform='translateY(0)'">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                        <div style="display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.8); font-size: 0.95em;">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                            Profesor de Programación
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Info Grid -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3><span class="icon">👥</span>Estudiantes</h3>
+                <p><strong>33 estudiantes</strong> organizados en <strong>16-17 grupos</strong> de 2 personas cada uno</p>
+            </div>
+            
+            <div class="info-card">
+                <h3><span class="icon">📅</span>Horarios</h3>
+                <p><strong>Martes:</strong> 6:00-8:00 PM (Aula L-304)<br>
+                <strong>Jueves:</strong> 7:00-10:00 PM (Lab. A)</p>
+            </div>
+            
+            <div class="info-card">
+                <h3><span class="icon">💻</span>Tecnología</h3>
+                <p><strong>Stack Principal:</strong> C# + Blazor + Entity Framework Core + SQL Server/SQLite</p>
+            </div>
+            
+            <div class="info-card">
+                <h3><span class="icon">🎯</span>Objetivo</h3>
+                <p>Desarrollo de aplicaciones web modernas con seguimiento personalizado y metodología práctica</p>
+            </div>
+        </div>
+        
+        <!-- Timeline -->
+        <div class="timeline">
+            <h2>Cronograma del Trimestre</h2>
+            
+            <!-- Semana 1 -->
+            <div class="week">
+                <div class="week-header">
+                    <div class="week-title">SEMANA 1 - Inicio y Fundamentos</div>
+                    <div class="week-dates">22 - 26 Septiembre 2025</div>
+                </div>
+                
+                <div class="session">
+                    <div class="session-header">
+                        <span class="session-time">Martes 24/09 | 6:00-8:00 PM</span>
+                        <span class="session-location">Aula L-304</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Presentación del curso y metodología</li>
+                            <li>Introducción a C# y .NET 8</li>
+                            <li>Formación de grupos (13-14 equipos)</li>
+                            <li>Asignación de roles dentro de cada equipo</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="session lab">
+                    <div class="session-header">
+                        <span class="session-time">Jueves 26/09 | 7:00-10:00 PM</span>
+                        <span class="session-location">Lab. A</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Configuración del entorno de desarrollo</li>
+                            <li>Primer contacto con Blazor Server vs WebAssembly</li>
+                            <li>Creación de proyecto base "Hello World"</li>
+                        </ul>
+                    </div>
+                    <div class="deliverable">📋 Entrega: Lista de grupos con integrantes</div>
+                </div>
+            </div>
+            
+            <!-- Semana 2 -->
+            <div class="week">
+                <div class="week-header">
+                    <div class="week-title">SEMANA 2 - Componentes y Planificación</div>
+                    <div class="week-dates">29 Septiembre - 3 Octubre 2025</div>
+                </div>
+                
+                <div class="session">
+                    <div class="session-header">
+                        <span class="session-time">Martes 01/10 | 6:00-8:00 PM</span>
+                        <span class="session-location">Aula L-304</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Conceptos fundamentales de Blazor (Componentes, Routing, Data Binding)</li>
+                            <li>Planificación de proyectos: metodología ágil simplificada</li>
+                            <li>Definición de ideas de proyecto por grupo</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="session lab">
+                    <div class="session-header">
+                        <span class="session-time">Jueves 03/10 | 7:00-10:00 PM</span>
+                        <span class="session-location">Lab. A</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Práctica: Creación de componentes básicos</li>
+                            <li>Manejo de formularios en Blazor</li>
+                            <li>Trabajo en equipos: bocetos y wireframes del proyecto</li>
+                        </ul>
+                    </div>
+                    <div class="deliverable">📄 Entrega: Propuesta de proyecto (1-2 páginas)</div>
+                </div>
+            </div>
+            
+            <!-- Semana 3 -->
+            <div class="week">
+                <div class="week-header">
+                    <div class="week-title">SEMANA 3 - Bases de Datos y Arquitectura</div>
+                    <div class="week-dates">6 - 10 Octubre 2025</div>
+                </div>
+                
+                <div class="session">
+                    <div class="session-header">
+                        <span class="session-time">Martes 08/10 | 6:00-8:00 PM</span>
+                        <span class="session-location">Aula L-304</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Entity Framework Core con Blazor</li>
+                            <li>Bases de datos: SQLite/SQL Server LocalDB</li>
+                            <li>Patrones de arquitectura: MVC en Blazor</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="session lab">
+                    <div class="session-header">
+                        <span class="session-time">Jueves 10/10 | 7:00-10:00 PM</span>
+                        <span class="session-location">Lab. A</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Implementación de modelo de datos</li>
+                            <li>CRUD básico con Entity Framework</li>
+                        </ul>
+                    </div>
+                    <div class="deliverable">🗂️ Entrega: Modelo de datos y arquitectura del proyecto</div>
+                </div>
+            </div>
+            
+            <!-- Semana 4 -->
+            <div class="week">
+                <div class="week-header">
+                    <div class="week-title">SEMANA 4 - Servicios y Primera Revisión</div>
+                    <div class="week-dates">13 - 17 Octubre 2025</div>
+                </div>
+                
+                <div class="session">
+                    <div class="session-header">
+                        <span class="session-time">Martes 15/10 | 6:00-8:00 PM</span>
+                        <span class="session-location">Aula L-304</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Servicios y Dependency Injection</li>
+                            <li>Manejo de estado en Blazor</li>
+                            <li>APIs y consumo de servicios web</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="session lab evaluation">
+                    <div class="session-header">
+                        <span class="session-time">Jueves 17/10 | 7:00-10:00 PM</span>
+                        <span class="session-location">Lab. A</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li><span class="highlight">PRIMERA REVISIÓN DE SEGUIMIENTO</span></li>
+                            <li>Trabajo práctico: implementación de servicios</li>
+                            <li>Resolución de dudas técnicas individuales por grupo</li>
+                        </ul>
+                    </div>
+                    <div class="deliverable">🚀 Entrega: Primera versión funcional (MVP)</div>
+                </div>
+            </div>
+            
+            <!-- Semana 5 -->
+            <div class="week">
+                <div class="week-header">
+                    <div class="week-title">SEMANA 5 - Seguridad y Testing</div>
+                    <div class="week-dates">20 - 24 Octubre 2025</div>
+                </div>
+                
+                <div class="session">
+                    <div class="session-header">
+                        <span class="session-time">Martes 22/10 | 6:00-8:00 PM</span>
+                        <span class="session-location">Aula L-304</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Seguridad en aplicaciones web</li>
+                            <li>Autenticación y autorización en Blazor</li>
+                            <li>Mejores prácticas de desarrollo</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="session lab">
+                    <div class="session-header">
+                        <span class="session-time">Jueves 24/10 | 7:00-10:00 PM</span>
+                        <span class="session-location">Lab. A</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Implementación de funcionalidades de seguridad</li>
+                            <li>Testing unitario básico</li>
+                            <li>Trabajo dirigido en proyectos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Semana 6 -->
+            <div class="week">
+                <div class="week-header">
+                    <div class="week-title">SEMANA 6 - UI/UX y Segunda Revisión</div>
+                    <div class="week-dates">27 - 31 Octubre 2025</div>
+                </div>
+                
+                <div class="session">
+                    <div class="session-header">
+                        <span class="session-time">Martes 29/10 | 6:00-8:00 PM</span>
+                        <span class="session-location">Aula L-304</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Interfaces de usuario avanzadas</li>
+                            <li>Bootstrap y CSS en Blazor</li>
+                            <li>Responsividad y UX</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="session lab evaluation">
+                    <div class="session-header">
+                        <span class="session-time">Jueves 31/10 | 7:00-10:00 PM</span>
+                        <span class="session-location">Lab. A</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li><span class="highlight">SEGUNDA REVISIÓN DE SEGUIMIENTO</span></li>
+                            <li>Mejoras en la interfaz de usuario</li>
+                            <li>Feedback personalizado por equipo</li>
+                        </ul>
+                    </div>
+                    <div class="deliverable">🎨 Entrega: Versión intermedia con UI mejorada</div>
+                </div>
+            </div>
+            
+            <!-- Semana 7 -->
+            <div class="week">
+                <div class="week-header">
+                    <div class="week-title">SEMANA 7 - Funcionalidades Avanzadas</div>
+                    <div class="week-dates">3 - 7 Noviembre 2025</div>
+                </div>
+                
+                <div class="session">
+                    <div class="session-header">
+                        <span class="session-time">Martes 05/11 | 6:00-8:00 PM</span>
+                        <span class="session-location">Aula L-304</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Manejo de archivos y uploads</li>
+                            <li>Notificaciones y SignalR básico</li>
+                            <li>Performance y optimización</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="session lab">
+                    <div class="session-header">
+                        <span class="session-time">Jueves 07/11 | 7:00-10:00 PM</span>
+                        <span class="session-location">Lab. A</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Implementación de funcionalidades avanzadas</li>
+                            <li>Optimización de consultas y rendimiento</li>
+                            <li>Resolución de problemas técnicos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Semana 8 -->
+            <div class="week">
+                <div class="week-header">
+                    <div class="week-title">SEMANA 8 - Despliegue y Tercera Revisión</div>
+                    <div class="week-dates">10 - 14 Noviembre 2025</div>
+                </div>
+                
+                <div class="session">
+                    <div class="session-header">
+                        <span class="session-time">Martes 12/11 | 6:00-8:00 PM</span>
+                        <span class="session-location">Aula L-304</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Despliegue y hosting</li>
+                            <li>Azure, IIS, o alternativas gratuitas</li>
+                            <li>Documentación técnica</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="session lab evaluation">
+                    <div class="session-header">
+                        <span class="session-time">Jueves 14/11 | 7:00-10:00 PM</span>
+                        <span class="session-location">Lab. A</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li><span class="highlight">TERCERA REVISIÓN DE SEGUIMIENTO</span></li>
+                            <li>Preparación para despliegue</li>
+                            <li>Documentación del proyecto</li>
+                        </ul>
+                    </div>
+                    <div class="deliverable">📋 Entrega: Versión casi final</div>
+                </div>
+            </div>
+            
+            <!-- Semana 9 -->
+            <div class="week">
+                <div class="week-header">
+                    <div class="week-title">SEMANA 9 - Preparación de Presentaciones</div>
+                    <div class="week-dates">17 - 21 Noviembre 2025</div>
+                </div>
+                
+                <div class="session">
+                    <div class="session-header">
+                        <span class="session-time">Martes 19/11 | 6:00-8:00 PM</span>
+                        <span class="session-location">Aula L-304</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Preparación de presentaciones</li>
+                            <li>Técnicas de demostración de software</li>
+                            <li>Retrospectiva del proceso de desarrollo</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="session lab">
+                    <div class="session-header">
+                        <span class="session-time">Jueves 21/11 | 7:00-10:00 PM</span>
+                        <span class="session-location">Lab. A</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li>Finalización de proyectos</li>
+                            <li>Testing final y corrección de bugs</li>
+                            <li>Preparación de demos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Semana 10 -->
+            <div class="week">
+                <div class="week-header">
+                    <div class="week-title">SEMANA 10 - Presentaciones Finales</div>
+                    <div class="week-dates">24 - 28 Noviembre 2025</div>
+                </div>
+                
+                <div class="session final">
+                    <div class="session-header">
+                        <span class="session-time">Martes 26/11 | 6:00-8:00 PM</span>
+                        <span class="session-location">Aula L-304</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li><span class="highlight">PRESENTACIONES FINALES - PRIMERA PARTE</span></li>
+                            <li>Grupos 1-7 (15 min presentación + 5 min preguntas)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="session final">
+                    <div class="session-header">
+                        <span class="session-time">Jueves 28/11 | 7:00-10:00 PM</span>
+                        <span class="session-location">Lab. A</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li><span class="highlight">PRESENTACIONES FINALES - SEGUNDA PARTE</span></li>
+                            <li>Grupos 8-14 (15 min presentación + 5 min preguntas)</li>
+                        </ul>
+                    </div>
+                    <div class="deliverable">💾 Entrega: Código fuente completo y documentación</div>
+                </div>
+            </div>
+            
+            <!-- Semana 11 -->
+            <div class="week">
+                <div class="week-header">
+                    <div class="week-title">SEMANA 11 - Evaluación Final y Cierre</div>
+                    <div class="week-dates">1 - 5 Diciembre 2025</div>
+                </div>
+                
+                <div class="session evaluation">
+                    <div class="session-header">
+                        <span class="session-time">Martes 03/12 | 6:00-8:00 PM</span>
+                        <span class="session-location">Aula L-304</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li><span class="highlight">EVALUACIÓN FINAL Y RECUPERACIÓN</span></li>
+                            <li>Evaluación individual oral (conceptos técnicos)</li>
+                            <li>Retroalimentación de proyectos</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="session final">
+                    <div class="session-header">
+                        <span class="session-time">Jueves 05/12 | 7:00-10:00 PM</span>
+                        <span class="session-location">Lab. A</span>
+                    </div>
+                    <div class="session-content">
+                        <ul>
+                            <li><span class="highlight">CIERRE DEL TRIMESTRE</span></li>
+                            <li>Entrega de calificaciones finales</li>
+                            <li>Evaluación del curso</li>
+                            <li>Celebración de logros</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Evaluation Section -->
+        <div class="evaluation-section">
+            <h2 style="text-align: center; color: #1e3c72; margin-bottom: 30px; font-size: 2.2em;">Sistema de Evaluación</h2>
+            
+            <div class="eval-grid">
+                <div class="eval-card">
+                    <div class="percentage">50%</div>
+                    <h3>Proyecto Final</h3>
+                    <p>Funcionalidad (20%) + Código (15%) + Presentación (15%)</p>
+                </div>
+                
+                <div class="eval-card">
+                    <div class="percentage">25%</div>
+                    <h3>Entregas Parciales</h3>
+                    <p>Propuesta, MVP, versiones intermedias y documentación</p>
+                </div>
+                
+                <div class="eval-card">
+                    <div class="percentage">15%</div>
+                    <h3>Evaluación Individual</h3>
+                    <p>Conceptos técnicos y dominio de la tecnología</p>
+                </div>
+                
+                <div class="eval-card">
+                    <div class="percentage">10%</div>
+                    <h3>Participación</h3>
+                    <p>Asistencia, seguimiento y colaboración en clase</p>
+                </div>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; padding: 30px; margin-top: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                <h3 style="color: #1e3c72; margin-bottom: 20px; text-align: center;">Proyectos Sugeridos</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; text-align: center;">
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #28a745;">
+                        <strong>📚 Sistema de Gestión Escolar</strong>
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #17a2b8;">
+                        <strong>🛒 E-commerce Básico</strong>
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #ffc107;">
+                        <strong>📝 Blog/CMS Personal</strong>
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #dc3545;">
+                        <strong>📦 Sistema de Inventario</strong>
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #6f42c1;">
+                        <strong>🌐 Red Social Temática</strong>
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #fd7e14;">
+                        <strong>✅ App de Productividad</strong>
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #20c997;">
+                        <strong>📅 Sistema de Reservas</strong>
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #e83e8c;">
+                        <strong>💼 Portfolio Profesional</strong>
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #6610f2;">
+                        <strong>💰 Finanzas Personales</strong>
+                    </div>
+                    <div style="padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #198754;">
+                        <strong>⭐ Evaluación de Cursos</strong>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px; padding: 20px; background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%); border-radius: 10px; border-left: 4px solid #2196f3;">
+                    <h4 style="color: #1565c0; margin-bottom: 10px;">📋 Requisitos Mínimos del Proyecto:</h4>
+                    <ul style="color: #37474f; line-height: 1.8;">
+                        <li><strong>Autenticación:</strong> Sistema de login/registro de usuarios</li>
+                        <li><strong>CRUD Completo:</strong> Crear, leer, actualizar y eliminar datos</li>
+                        <li><strong>Base de Datos:</strong> Persistencia con Entity Framework Core</li>
+                        <li><strong>UI Responsiva:</strong> Interfaz adaptable a dispositivos móviles</li>
+                        <li><strong>Funcionalidad Única:</strong> Al menos una característica innovadora</li>
+                        <li><strong>Documentación:</strong> Manual técnico y de usuario</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resources Section -->
+        <div style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 40px;">
+            <h2 style="text-align: center; margin-bottom: 30px; font-size: 2.2em;">Recursos y Herramientas</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 25px; backdrop-filter: blur(10px);">
+                    <h3 style="margin-bottom: 15px; color: #ffd54f;">💻 Stack Tecnológico</h3>
+                    <ul style="list-style: none; line-height: 1.8;">
+                        <li>✨ <strong>Frontend:</strong> Blazor Server/WebAssembly</li>
+                        <li>🚀 <strong>Backend:</strong> ASP.NET Core</li>
+                        <li>🗄️ <strong>Base de Datos:</strong> SQL Server/SQLite</li>
+                        <li>🔗 <strong>ORM:</strong> Entity Framework Core</li>
+                        <li>🎨 <strong>UI:</strong> Bootstrap 5 + CSS</li>
+                    </ul>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 25px; backdrop-filter: blur(10px);">
+                    <h3 style="margin-bottom: 15px; color: #81c784;">🛠️ Herramientas de Desarrollo</h3>
+                    <ul style="list-style: none; line-height: 1.8;">
+                        <li>💡 Visual Studio 2022 Community</li>
+                        <li>⚡ Visual Studio Code</li>
+                        <li>🗃️ SQL Server Management Studio</li>
+                        <li>🔄 Git/GitHub (opcional)</li>
+                        <li>📡 Postman (testing APIs)</li>
+                    </ul>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 25px; backdrop-filter: blur(10px);">
+                    <h3 style="margin-bottom: 15px; color: #ffb74d;">📚 Plataformas de Gestión</h3>
+                    <ul style="list-style: none; line-height: 1.8;">
+                        <li>🎓 <strong>Moodle:</strong> Entrega de tareas y recursos</li>
+                        <li>💬 <strong>Foros:</strong> Dudas técnicas y discusión</li>
+                        <li>📊 <strong>Seguimiento:</strong> Progreso individual por equipos</li>
+                        <li>📝 <strong>Documentación:</strong> Guías y tutoriales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Methodology Section -->
+        <div style="padding: 40px; background: #f8f9fa;">
+            <h2 style="text-align: center; color: #1e3c72; margin-bottom: 30px; font-size: 2.2em;">Metodología de Seguimiento</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-top: 5px solid #28a745;">
+                    <h3 style="color: #28a745; margin-bottom: 20px;">📅 Sesiones Martes</h3>
+                    <p style="font-size: 1.1em; line-height: 1.6; color: #495057;">
+                        <strong>Enfoque teórico:</strong> Introducción de conceptos nuevos, explicación de tecnologías, 
+                        mejores prácticas y fundamentos teóricos necesarios para el desarrollo de los proyectos.
+                    </p>
+                    <div style="background: #d4edda; padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #28a745;">
+                        <strong>Modalidad:</strong> Clase magistral interactiva con ejemplos prácticos
+                    </div>
+                </div>
+                
+                <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-top: 5px solid #17a2b8;">
+                    <h3 style="color: #17a2b8; margin-bottom: 20px;">🔧 Sesiones Jueves</h3>
+                    <p style="font-size: 1.1em; line-height: 1.6; color: #495057;">
+                        <strong>Trabajo práctico:</strong> Implementación, seguimiento personalizado por equipos, 
+                        resolución de dudas técnicas y mentoring individual para cada proyecto.
+                    </p>
+                    <div style="background: #d1ecf1; padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #17a2b8;">
+                        <strong>Rotación:</strong> 3-4 equipos por sesión (45-60 min por grupo)
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; padding: 30px; margin-top: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-top: 5px solid #ffc107;">
+                <h3 style="color: #856404; margin-bottom: 20px; text-align: center;">🎯 Estrategia de Mentoring</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 25px;">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="width: 60px; height: 60px; background: #28a745; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;">👥</div>
+                        <h4 style="color: #495057; margin-bottom: 10px;">Atención Personalizada</h4>
+                        <p style="color: #6c757d;">Cada equipo recibe seguimiento individual según sus necesidades y ritmo de desarrollo.</p>
+                    </div>
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="width: 60px; height: 60px; background: #17a2b8; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;">🔄</div>
+                        <h4 style="color: #495057; margin-bottom: 10px;">Feedback Continuo</h4>
+                        <p style="color: #6c757d;">Retroalimentación constante en cada entrega para mejorar progresivamente.</p>
+                    </div>
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="width: 60px; height: 60px; background: #ffc107; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;">🚀</div>
+                        <h4 style="color: #495057; margin-bottom: 10px;">Desarrollo Ágil</h4>
+                        <p style="color: #6c757d;">Metodología iterativa con entregas frecuentes y mejora continua.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Lenguaje de Programación IV</strong> | Trimestre Septiembre-Diciembre 2025</p>
+            <p>🎓 <strong>Modalidad:</strong> Presencial | 📧 <strong>Plataforma:</strong> Moodle | 💻 <strong>Tecnología:</strong> C# + Blazor</p>
+            <p style="margin-top: 15px; opacity: 0.8;">Creado con ❤️ para el éxito académico de nuestros estudiantes</p>
+        </div>
+    </div>
+    
+    <script>
+        // Animación de entrada suave para las tarjetas
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.info-card, .eval-card, .session');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+                    }
+                });
+            });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+        });
+        
+        // Efecto hover para las semanas
+        document.querySelectorAll('.week').forEach(week => {
+            week.addEventListener('mouseenter', function() {
+                this.style.background = 'linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(255, 255, 255, 0.8) 100%)';
+                this.style.borderRadius = '15px';
+                this.style.transition = 'all 0.3s ease';
+            });
+            
+            week.addEventListener('mouseleave', function() {
+                this.style.background = 'transparent';
+            });
+        });
+        
+        // Contador animado para los porcentajes
+        function animateCounters() {
+            const counters = document.querySelectorAll('.percentage');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent);
+                let current = 0;
+                const increment = target / 50;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current) + '%';
+                        setTimeout(updateCounter, 40);
+                    } else {
+                        counter.textContent = target + '%';
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+        
+        // Iniciar animación de contadores cuando sean visibles
+        const evalSection = document.querySelector('.evaluation-section');
+        const evalObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    evalObserver.unobserve(entry.target);
+                }
+            });
+        });
+        
+        if (evalSection) {
+            evalObserver.observe(evalSection);
+        }
+    </script>
+</body>
+</html>

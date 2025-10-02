@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Básica de C# y Blazor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #512bd4;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: #512bd4;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #512bd4;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.6em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: white;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3e9f2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #512bd4;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(81, 43, 212, 0.3);
+        }
+
+        .feature-card h4 {
+            color: #512bd4;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin: 25px 0;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #512bd4, #764ba2);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 15px 18px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table tr:hover {
+            background: #f5f7fa;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1em;
+            line-height: 1.8;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #512bd4;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 5px 5px 5px 0;
+        }
+
+        .simple-list {
+            margin: 20px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .simple-list li {
+            padding: 12px 20px;
+            margin: 10px 0;
+            background: #f5f7fa;
+            border-left: 4px solid #512bd4;
+            border-radius: 5px;
+            font-size: 1.05em;
+        }
+
+        .simple-list li strong {
+            color: #512bd4;
+        }
+
+        .important-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .important-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Introducción a C# y Blazor</h1>
+            <p class="subtitle">Guía básica para principiantes</p>
+        </header>
+
+        <!-- Sección 1: Introducción a C# y .NET 8 -->
+        <div class="section">
+            <h2>
+                <div class="icon">💻</div>
+                ¿Qué es C# y .NET 8?
+            </h2>
+            
+            <h3>🎯 C# - El Lenguaje</h3>
+            <p><strong>C#</strong> (se pronuncia "C Sharp") es un lenguaje de programación creado por Microsoft. Es parecido a otros lenguajes como Java o JavaScript, pero está diseñado especialmente para trabajar con .NET.</p>
+            
+            <ul class="simple-list">
+                <li><strong>Fácil de aprender:</strong> Su sintaxis es clara y parecida a otros lenguajes populares</li>
+                <li><strong>Orientado a objetos:</strong> Todo se organiza en "objetos" que tienen propiedades y comportamientos</li>
+                <li><strong>Moderno:</strong> Se actualiza constantemente con nuevas características</li>
+            </ul>
+
+            <h3>🌐 .NET 8 - La Plataforma</h3>
+            <p><span class="highlight">.NET 8</span> es como una "caja de herramientas" que incluye todo lo necesario para crear aplicaciones con C#. Piensa en él como el entorno donde tus programas van a vivir.</p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🖥️ Multiplataforma</h4>
+                    <p>Tu aplicación funciona en Windows, Mac y Linux sin cambiar el código</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⚡ Rápido</h4>
+                    <p>Las aplicaciones se ejecutan de forma muy eficiente</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🆓 Gratis</h4>
+                    <p>Es completamente gratuito y de código abierto</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📦 Todo incluido</h4>
+                    <p>Trae herramientas para web, móvil, escritorio y más</p>
+                </div>
+            </div>
+
+            <h3>📝 Tu primer código en C#</h3>
+            <div class="code-block">
+<code>// Así de simple es un programa en C#
+Console.WriteLine("¡Hola Mundo!");
+
+// Crear una variable
+string nombre = "María";
+int edad = 25;
+
+Console.WriteLine($"Hola, soy {nombre} y tengo {edad} años");
+</code>
+            </div>
+
+            <h3>🛠️ ¿Qué puedes hacer con .NET?</h3>
+            <span class="badge">Sitios Web</span>
+            <span class="badge">Aplicaciones Móviles</span>
+            <span class="badge">Aplicaciones de Escritorio</span>
+            <span class="badge">APIs</span>
+            <span class="badge">Juegos</span>
+            <span class="badge">Inteligencia Artificial</span>
+        </div>
+
+        <!-- Sección 2: ¿Qué es Blazor? -->
+        <div class="section">
+            <h2>
+                <div class="icon">🔥</div>
+                ¿Qué es Blazor?
+            </h2>
+            
+            <p><strong>Blazor</strong> es una forma de crear páginas web usando C# en lugar de JavaScript. ¡Sí, leíste bien! Puedes hacer sitios web completos usando el mismo lenguaje que usarías para otras aplicaciones.</p>
+
+            <div class="important-box">
+                <h4>💡 ¿Por qué es especial?</h4>
+                <p>Normalmente para crear páginas web necesitas aprender JavaScript. Con Blazor, si ya sabes C#, puedes crear sitios web sin aprender un lenguaje nuevo.</p>
+            </div>
+
+            <h3>Las dos formas de usar Blazor</h3>
+            <p>Blazor te da dos opciones para crear tu aplicación. Piensa en ellas como dos recetas diferentes para hacer el mismo plato:</p>
+        </div>
+
+        <!-- Sección 3: Blazor Server vs WebAssembly -->
+        <div class="section">
+            <h2>
+                <div class="icon">⚖️</div>
+                Blazor Server vs Blazor WebAssembly
+            </h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🖥️ Blazor Server</h4>
+                    <p><strong>¿Cómo funciona?</strong></p>
+                    <p>Tu aplicación vive en un servidor. Cuando el usuario hace clic en algo, el navegador le avisa al servidor, el servidor procesa la acción y envía de vuelta solo lo que cambió.</p>
+                    <br>
+                    <p><strong>Es como:</strong> Tener un asistente en el servidor que hace todo el trabajo pesado por ti.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🌐 Blazor WebAssembly</h4>
+                    <p><strong>¿Cómo funciona?</strong></p>
+                    <p>Tu aplicación se descarga completa en el navegador del usuario y funciona ahí. Todo el trabajo se hace en la computadora del usuario.</p>
+                    <br>
+                    <p><strong>Es como:</strong> Descargar un programa completo que funciona sin necesitar internet constante.</p>
+                </div>
+            </div>
+
+            <h3>📊 Comparación Simple</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Blazor Server</th>
+                        <th>Blazor WebAssembly</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>¿Necesita internet siempre?</strong></td>
+                        <td>✅ Sí, todo el tiempo</td>
+                        <td>❌ Solo para cargar inicialmente</td>
+                    </tr>
+                    <tr>
+                        <td><strong>¿Qué tan rápido carga?</strong></td>
+                        <td>⚡ Muy rápido</td>
+                        <td>🐢 Un poco lento al inicio</td>
+                    </tr>
+                    <tr>
+                        <td><strong>¿Dónde trabaja?</strong></td>
+                        <td>En tu servidor</td>
+                        <td>En el navegador del usuario</td>
+                    </tr>
+                    <tr>
+                        <td><strong>¿Cuándo es mejor?</strong></td>
+                        <td>Apps internas de empresa</td>
+                        <td>Apps públicas en internet</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="important-box">
+                <h4>🤔 ¿Cuál deberías elegir?</h4>
+                <p><strong>Elige Blazor Server si:</strong></p>
+                <ul>
+                    <li>Estás empezando y quieres algo más simple</li>
+                    <li>Tu aplicación es para una red local o intranet</li>
+                    <li>Quieres que cargue súper rápido</li>
+                </ul>
+                <br>
+                <p><strong>Elige Blazor WebAssembly si:</strong></p>
+                <ul>
+                    <li>Tu aplicación es pública en internet</li>
+                    <li>Quieres que funcione sin internet después de cargar</li>
+                    <li>No quieres pagar por servidor potente</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Sección 4: Conceptos Fundamentales -->
+        <div class="section">
+            <h2>
+                <div class="icon">📚</div>
+                Conceptos Básicos de Blazor
+            </h2>
+
+            <h3>🧩 1. Componentes - Los Bloques de Construcción</h3>
+            <p>Un <strong>componente</strong> es como un "ladrillo" con el que construyes tu página web. Cada parte de tu sitio (un botón, un formulario, un menú) puede ser un componente.</p>
+            
+            <div class="code-block">
+<code>@* Este es un componente simple *@
+&lt;h3&gt;Contador: @contador&lt;/h3&gt;
+
+&lt;button @onclick="Sumar"&gt;
+    Sumar uno
+&lt;/button&gt;
+
+@code {
+    // Esta variable guarda el número
+    private int contador = 0;
+
+    // Esta función suma 1 al contador
+    private void Sumar()
+    {
+        contador++;
+    }
+}
+</code>
+            </div>
+
+            <p><strong>¿Qué hace este código?</strong> Muestra un número y un botón. Cada vez que haces clic en el botón, el número aumenta en 1.</p>
+
+            <h3>🗺️ 2. Routing - Navegación entre Páginas</h3>
+            <p>El <strong>routing</strong> es como poner direcciones en tu sitio web. Le dice a Blazor qué mostrar cuando alguien visita una URL específica.</p>
+            
+            <div class="code-block">
+<code>@* Define la dirección de esta página *@
+@page "/inicio"
+
+&lt;h1&gt;Bienvenido a la página de inicio&lt;/h1&gt;
+
+@* También puedes tener varias direcciones *@
+@page "/home"
+@page "/principal"
+</code>
+            </div>
+
+            <h3>🔗 3. Data Binding - Conectar Datos con la Interfaz</h3>
+            <p>El <strong>data binding</strong> conecta lo que ves en pantalla con los datos en tu código. Es como tener un cable invisible entre ambos.</p>
+            
+            <div class="code-block">
+<code>&lt;!-- Lo que el usuario escribe aquí... --&gt;
+&lt;input @bind="nombre" /&gt;
+
+&lt;!-- ...se muestra automáticamente aquí --&gt;
+&lt;p&gt;Hola, @nombre&lt;/p&gt;
+
+@code {
+    private string nombre = "";
+}
+</code>
+            </div>
+
+            <h3>📦 4. Parámetros - Pasar Información</h3>
+            <p>Los <strong>parámetros</strong> permiten que un componente reciba información de otro. Es como pasarle una nota a un amigo.</p>
+            
+            <div class="code-block">
+<code>@* Componente que recibe un nombre *@
+&lt;h2&gt;¡Hola, @Nombre!&lt;/h2&gt;
+
+@code {
+    [Parameter]
+    public string Nombre { get; set; } = "";
+}
+
+@* Así lo usas desde otro componente *@
+&lt;Saludo Nombre="Carlos" /&gt;
+</code>
+            </div>
+
+            <h3>🎯 5. Eventos - Responder a Acciones</h3>
+            <p>Los <strong>eventos</strong> son como detectores que se activan cuando algo pasa (un clic, escribir, etc.)</p>
+            
+            <div class="code-block">
+<code>&lt;!-- Evento de clic --&gt;
+&lt;button @onclick="MostrarMensaje"&gt;
+    Haz clic aquí
+&lt;/button&gt;
+
+&lt;!-- Evento cuando escribes --&gt;
+&lt;input @oninput="AlEscribir" /&gt;
+
+@code {
+    private void MostrarMensaje()
+    {
+        Console.WriteLine("¡Botón clickeado!");
+    }
+
+    private void AlEscribir(ChangeEventArgs e)
+    {
+        Console.WriteLine($"Escribiste: {e.Value}");
+    }
+}
+</code>
+            </div>
+
+            <h3>🔄 6. Ciclo de Vida - Momentos Importantes</h3>
+            <p>Los componentes tienen "momentos de vida" donde puedes hacer cosas específicas:</p>
+            
+            <div class="code-block">
+<code>@code {
+    // Se ejecuta cuando el componente nace
+    protected override void OnInitialized()
+    {
+        Console.WriteLine("¡Componente creado!");
+    }
+
+    // Se ejecuta después de que se muestra en pantalla
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            Console.WriteLine("Primera vez que se muestra");
+        }
+    }
+}
+</code>
+            </div>
+
+            <h3>✨ Ejemplo Completo: Mini Aplicación</h3>
+            <p>Aquí hay un ejemplo que junta varios conceptos:</p>
+            
+            <div class="code-block">
+<code>@page "/tareas"
+
+&lt;h2&gt;Mi Lista de Tareas&lt;/h2&gt;
+
+&lt;!-- Input para nueva tarea --&gt;
+&lt;input @bind="nuevaTarea" placeholder="Escribe una tarea" /&gt;
+&lt;button @onclick="AgregarTarea"&gt;Agregar&lt;/button&gt;
+
+&lt;!-- Lista de tareas --&gt;
+&lt;ul&gt;
+    @foreach (var tarea in tareas)
+    {
+        &lt;li&gt;@tarea&lt;/li&gt;
+    }
+&lt;/ul&gt;
+
+@code {
+    // Lista de tareas
+    private List&lt;string&gt; tareas = new();
+    
+    // Tarea que estamos escribiendo
+    private string nuevaTarea = "";
+
+    // Función para agregar tarea
+    private void AgregarTarea()
+    {
+        if (!string.IsNullOrWhiteSpace(nuevaTarea))
+        {
+            tareas.Add(nuevaTarea);
+            nuevaTarea = ""; // Limpia el input
+        }
+    }
+}
+</code>
+            </div>
+        </div>
+
+        <!-- Sección 5: gRPC Simplificado -->
+        <div class="section">
+            <h2>
+                <div class="icon">🔌</div>
+                Bonus: ¿Qué es gRPC?
+            </h2>
+            
+            <p><strong>gRPC</strong> es una forma en que dos programas pueden "hablar" entre sí, pero de una manera muy rápida y eficiente.</p>
+
+            <h3>🤔 ¿Por qué importa?</h3>
+            <p>Imagina que tienes una aplicación Blazor y necesita pedirle datos a otro programa (un servidor). Hay varias formas de hacerlo:</p>
+
+            <ul class="simple-list">
+                <li><strong>API REST (la forma tradicional):</strong> Como enviar cartas - fácil de entender pero un poco lento</li>
+                <li><strong>gRPC (la forma moderna):</strong> Como hacer llamadas telefónicas - más rápido y eficiente</li>
+            </ul>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>⚡ Súper Rápido</h4>
+                    <p>gRPC es hasta 7 veces más rápido que las APIs tradicionales</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📱 En Tiempo Real</h4>
+                    <p>Perfecto para aplicaciones de chat, notificaciones, etc.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🛡️ Más Seguro</h4>
+                    <p>Verifica que los datos sean correctos automáticamente</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🌐 Multiplataforma</h4>
+                    <p>Funciona entre diferentes lenguajes de programación</p>
+                </div>
+            </div>
+
+            <h3>📝 Ejemplo Muy Simple</h3>
+            <div class="code-block">
+<code>// Imagina que quieres pedir información de un usuario
+// Con gRPC defines primero QUÉ datos necesitas
+
+// Pides un usuario por su ID
+var usuario = await client.ObtenerUsuario(new { Id = 123 });
+
+// Recibes la información
+Console.WriteLine($"Usuario: {usuario.Nombre}");
+</code>
+            </div>
+
+            <div class="important-box">
+                <h4>💡 Para Principiantes</h4>
+                <p><strong>No te preocupes mucho por gRPC al inicio.</strong> Empieza aprendiendo Blazor básico y APIs REST normales. gRPC es algo que aprenderás cuando necesites hacer aplicaciones más avanzadas y rápidas.</p>
+            </div>
+
+            <h3>🎯 ¿Cuándo usar gRPC?</h3>
+            <ul class="simple-list">
+                <li><strong>Cuando necesitas velocidad:</strong> Apps que manejan muchos datos rápidamente</li>
+                <li><strong>Para microservicios:</strong> Cuando tienes varios programas pequeños que trabajan juntos</li>
+                <li><strong>Tiempo real:</strong> Chat, notificaciones, datos en vivo</li>
+            </ul>
+        </div>
+
+        <!-- Sección Final: Próximos Pasos -->
+        <div class="section">
+            <h2>
+                <div class="icon">🎓</div>
+                Próximos Pasos
+            </h2>
+
+            <h3>📚 Tu Camino de Aprendizaje</h3>
+            <ul class="simple-list">
+                <li><strong>Paso 1:</strong> Aprende lo básico de C# (variables, funciones, clases)</li>
+                <li><strong>Paso 2:</strong> Instala Visual Studio o Visual Studio Code</li>
+                <li><strong>Paso 3:</strong> Crea tu primer proyecto de Blazor Server</li>
+                <li><strong>Paso 4:</strong> Experimenta modificando los ejemplos</li>
+                <li><strong>Paso 5:</strong> Construye un proyecto pequeño (como una lista de tareas)</li>
+            </ul>
+
+            <h3>🛠️ Herramientas que Necesitas</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Visual Studio 2022</h4>
+                    <p>El editor oficial de Microsoft, incluye todo lo necesario</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Visual Studio Code</h4>
+                    <p>Más ligero, ideal para aprender y proyectos pequeños</p>
+                </div>
+                <div class="feature-card">
+                    <h4>.NET 8 SDK</h4>
+                    <p>Las herramientas básicas para desarrollar</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Un Navegador</h4>
+                    <p>Chrome, Edge o Firefox para probar tus aplicaciones</p>
+                </div>
+            </div>
+
+            <div class="important-box">
+                <h4>💪 Consejos Finales</h4>
+                <ul>
+                    <li>No intentes aprenderlo todo a la vez</li>
+                    <li>Practica escribiendo código todos los días</li>
+                    <li>No tengas miedo de los errores - son parte del aprendizaje</li>
+                    <li>Busca tutoriales en YouTube para ver ejemplos en acción</li>
+                    <li>Únete a comunidades de programadores para hacer preguntas</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>💜 ¡Mucho éxito en tu viaje aprendiendo C# y Blazor!</p>
+            <p>Recuerda: Todo programador experto fue principiante alguna vez 🚀</p>
+        </footer>
+    </div>
+</body>
+</html>
